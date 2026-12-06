@@ -65,6 +65,8 @@ with st.sidebar:
         "Produk", range(len(products)),
         format_func=lambda i: products[i]["title"][:60],
     )
+    u0 = products[idx]["reviews"]
+    st.caption(f"Ulasan awal (U0): {u0:,}")
     r = st.number_input("Faktor pertumbuhan r", value=1.0005,
                         step=0.0001, format="%.4f")
     n = st.number_input("Input size n", min_value=0, max_value=1_000_000,
@@ -96,7 +98,10 @@ sizes = st.multiselect(
 log_scale = st.checkbox("Skala logaritmik", value=True)
 
 if st.button("Jalankan benchmark"):
-    rows = []
+    if not sizes:
+        st.warning("Pilih minimal satu ukuran input terlebih dahulu.")
+    else:
+        rows= []
     for s in sorted(sizes):
         row = {"n": s}
         for name in selected:
@@ -119,3 +124,4 @@ if st.button("Jalankan benchmark"):
     ax.grid(True, alpha=0.3)
     ax.legend()
     st.pyplot(fig)
+
