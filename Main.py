@@ -9,7 +9,7 @@ import streamlit as st
 
 def power_iterative(r, n):          # Θ(n)
     result = 1.0
-    for _ in range(n):
+    for i in range(n):
         result *= r
     return result
 
@@ -17,11 +17,9 @@ def power_iterative(r, n):          # Θ(n)
 def power_recursive(r, n):          # Θ(log n)
     if n == 0:
         return 1.0
-    half = power_recursive(r, n // 2)
     if n % 2 == 0:
-        return half * half
-    return half * half * r
-
+        return power_recursive(r*r, n // 2)
+    return r * power_recursive(r*r,n // 2)
 
 ALGOS = {"Iteratif": power_iterative, "Rekursif": power_recursive}
 
@@ -54,7 +52,6 @@ def load_products(filename="amazon_products.csv", limit=1000):
 
 st.set_page_config(page_title="Proyeksi Ulasan Amazon", layout="wide")
 st.title("Proyeksi Pertumbuhan Ulasan: Iteratif vs Rekursif")
-st.caption("Model: U(n) = U0 · r^n")
 
 products = load_products()
 
